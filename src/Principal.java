@@ -1,38 +1,47 @@
 import Cliente.Cliente;
 import Produto.Produto;
+import Venda.Venda; // 1. IMPORTANDO A CLASSE VENDA
 
 public class Principal {
     public static void main(String[] args) {
-        // --- CÓDIGO DO CLIENTE DA PARTE 1 ---
-        System.out.println("Criando o primeiro cliente...");
+        // --- OBJETOS EXISTENTES DAS PARTES 1 E 2 ---
+        // 1. Criando o cliente
         Cliente cliente1 = new Cliente("João da Silva", "111.222.333-44", "joao.silva@email.com", 35);
-        cliente1.exibirDadosCliente();
 
-        // --- NOVO CÓDIGO PARA TESTAR A CLASSE PRODUTO ---
-        System.out.println("\n--- Gerenciando Produtos ---");
-
-        // Criando dois objetos da classe Produto
+        // 2. Criando os produtos com estoque inicial
         Produto produto1 = new Produto("Arroz Tipo 1 (5kg)", "ARZ001", 25.50, 50);
         Produto produto2 = new Produto("Óleo de Soja (900ml)", "OLS002", 8.99, 120);
+        Produto produto3 = new Produto("Café em Pó (500g)", "CAF003", 15.00, 80);
 
-        System.out.println("\nExibindo detalhes iniciais dos produtos:");
+        System.out.println("--- Estoque Inicial ---");
         produto1.exibirDetalhesProduto();
         produto2.exibirDetalhesProduto();
+        produto3.exibirDetalhesProduto();
 
-        // Simulando a chegada de mais arroz no estoque
-        System.out.println("\nAdicionando 20 unidades ao estoque de Arroz...");
-        produto1.adicionarEstoque(20);
 
-        // Simulando uma venda de óleo
-        System.out.println("\nVendendo 30 unidades de Óleo de Soja...");
-        produto2.removerEstoque(30);
+        // --- SIMULANDO UMA VENDA ---
+        System.out.println("\n\n--- INICIANDO UMA NOVA VENDA ---");
 
-        // Tentando vender mais arroz do que há no estoque (para testar a lógica de erro)
-        System.out.println("\nTentando vender 100 unidades de Arroz (mais do que o estoque)...");
-        produto1.removerEstoque(100);
+        // 3. Criando uma venda e associando ao cliente1
+        Venda venda1 = new Venda(cliente1);
 
-        System.out.println("\nExibindo detalhes finais dos produtos:");
-        produto1.exibirDetalhesProduto();
-        produto2.exibirDetalhesProduto();
+        // 4. Adicionando produtos à venda
+        venda1.adicionarProduto(produto1, 2);  // Cliente quer 2 pacotes de arroz
+        venda1.adicionarProduto(produto2, 3);  // 3 garrafas de óleo
+        venda1.adicionarProduto(produto3, 1);  // 1 pacote de café
+        venda1.adicionarProduto(produto1, 1);  // Ops, lembrou que precisava de mais 1 arroz
+
+        // Tentando adicionar um produto sem estoque suficiente
+        venda1.adicionarProduto(produto3, 100); // Tentando comprar 100 cafés, mas só tem 80
+
+        // 5. Finalizando a venda e exibindo o recibo
+        venda1.finalizarVenda();
+
+
+        // --- VERIFICANDO O ESTOQUE FINAL ---
+        System.out.println("\n\n--- Estoque Final Pós-Venda ---");
+        produto1.exibirDetalhesProduto(); // Estoque deve ter diminuído em 3
+        produto2.exibirDetalhesProduto(); // Estoque deve ter diminuído em 3
+        produto3.exibirDetalhesProduto(); // Estoque deve ter diminuído em 1
     }
 }
